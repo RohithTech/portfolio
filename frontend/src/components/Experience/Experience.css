@@ -1,0 +1,910 @@
+.experience-section {
+  position: relative;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 45%, #f8fafc 100%);
+}
+
+body.dark-theme .experience-section {
+  background: linear-gradient(180deg, #030712 0%, #050b19 50%, #030712 100%);
+}
+
+/* Connected Journey Band (links Experience seamlessly into Education) */
+.journey-connected-band {
+  position: relative;
+  width: 100%;
+}
+
+.journey-connected-band .experience-section {
+  padding-bottom: clamp(32px, 4vw, 48px);
+}
+
+.journey-connected-band .education-section {
+  padding-top: clamp(32px, 4vw, 48px);
+}
+
+.journey-connected-band .education-journey-shell {
+  max-width: 1080px;
+}
+
+/* Subtle illuminated timeline spotlight */
+.experience-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 24% 55%, rgba(0, 114, 255, 0.065) 0%, transparent 48%),
+    radial-gradient(circle at 78% 42%, rgba(56, 189, 248, 0.055) 0%, transparent 48%);
+}
+
+body.dark-theme .experience-ambient-glow {
+  background:
+    radial-gradient(circle at 24% 55%, rgba(0, 114, 255, 0.13) 0%, transparent 50%),
+    radial-gradient(circle at 78% 42%, rgba(56, 189, 248, 0.08) 0%, transparent 50%);
+}
+
+.experience-grid-mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(to right, rgba(0, 114, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 114, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 74% at 50% 52%, #000 35%, transparent 95%);
+  mask-image: radial-gradient(ellipse 82% 74% at 50% 52%, #000 35%, transparent 95%);
+}
+
+body.dark-theme .experience-grid-mesh {
+  opacity: 0.35;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+}
+
+.experience-section.experience-animating .exp-dossier-card,
+.experience-section.experience-animating .exp-workbench-panel {
+  transition: none !important;
+}
+
+.experience-timeline {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Shared Vertical Timeline Rail (also reused by Education section) */
+.timeline-rail-track {
+  position: absolute;
+  left: 22px;
+  top: 34px;
+  bottom: 24px;
+  width: 2.5px;
+  background: rgba(0, 114, 255, 0.14);
+  border-radius: 9999px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+body.dark-theme .timeline-rail-track {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.journey-connected-band .experience-rail-track {
+  bottom: 24px;
+}
+
+.timeline-rail-progress {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #0072ff 0%, #38bdf8 100%);
+  box-shadow: 0 0 12px rgba(0, 114, 255, 0.45);
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+body.dark-theme .timeline-rail-progress {
+  background: linear-gradient(180deg, #38bdf8 0%, #0072ff 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+
+.timeline-milestone-item {
+  position: relative;
+  padding-left: 60px;
+}
+
+.milestone-node {
+  position: absolute;
+  left: 12px;
+  top: 30px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(0, 114, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+body.dark-theme .milestone-node {
+  background: #0f172a;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.milestone-node-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 114, 255, 0.45);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.timeline-milestone-item.is-illuminated .milestone-node {
+  border-color: #0072ff;
+  box-shadow: 0 0 0 5px rgba(0, 114, 255, 0.14), 0 0 14px rgba(0, 114, 255, 0.35);
+}
+
+.timeline-milestone-item.is-illuminated .milestone-node-core {
+  background: #0072ff;
+  transform: scale(1.1);
+}
+
+body.dark-theme .timeline-milestone-item.is-illuminated .milestone-node {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.16), 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+body.dark-theme .timeline-milestone-item.is-illuminated .milestone-node-core {
+  background: #38bdf8;
+}
+
+/* ================= TWO-COLUMN INTERACTIVE SHOWCASE ================= */
+.exp-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 22px;
+  align-items: stretch;
+  perspective: 1200px;
+}
+
+.exp-dossier-card,
+.exp-workbench-panel {
+  --exp-mx: 50%;
+  --exp-my: 50%;
+  position: relative;
+  border-radius: var(--radius-card, 20px);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+/* Left Card: Role Dossier */
+.exp-dossier-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-card-light);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.exp-dossier-card::before,
+.exp-workbench-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    260px circle at var(--exp-mx) var(--exp-my),
+    rgba(0, 114, 255, 0.09),
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.exp-dossier-card:hover::before,
+.exp-workbench-panel:hover::before {
+  opacity: 1;
+}
+
+.exp-dossier-card:hover {
+  border-color: rgba(0, 114, 255, 0.28);
+  box-shadow: var(--shadow-card-hover-light);
+}
+
+body.dark-theme .exp-dossier-card {
+  background: rgba(11, 19, 36, 0.86);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: var(--shadow-card-dark);
+}
+
+body.dark-theme .exp-dossier-card::before,
+body.dark-theme .exp-workbench-panel::before {
+  background: radial-gradient(
+    280px circle at var(--exp-mx) var(--exp-my),
+    rgba(56, 189, 248, 0.12),
+    transparent 70%
+  );
+}
+
+body.dark-theme .exp-dossier-card:hover {
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow: var(--shadow-card-hover-dark);
+}
+
+.exp-dossier-header,
+.exp-pillars-label,
+.exp-pillars-list,
+.exp-stack-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.exp-role-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.exp-emblem-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(0, 114, 255, 0.14) 0%, rgba(56, 189, 248, 0.1) 100%);
+  border: 1px solid rgba(0, 114, 255, 0.2);
+  color: #0072ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.dark-theme .exp-emblem-box {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(0, 114, 255, 0.14) 100%);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #38bdf8;
+}
+
+.exp-meta-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.exp-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 11px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #0072ff;
+  background: rgba(0, 114, 255, 0.08);
+  border: 1px solid rgba(0, 114, 255, 0.2);
+}
+
+body.dark-theme .exp-live-pill {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.26);
+}
+
+.exp-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  animation: expPulseDot 2.2s ease-in-out infinite;
+}
+
+@keyframes expPulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.72;
+  }
+}
+
+.exp-duration-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.05);
+  color: #475569;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+body.dark-theme .exp-duration-tag {
+  background: rgba(148, 163, 184, 0.1);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.exp-role-heading {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 3px 0;
+  font-family: var(--font-oswald), sans-serif;
+  letter-spacing: 0.35px;
+}
+
+.exp-company-heading {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #0072ff;
+  margin: 0;
+}
+
+body.dark-theme .exp-company-heading {
+  color: #38bdf8;
+}
+
+.exp-pillars-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #64748b;
+  padding-top: 2px;
+}
+
+.exp-pillars-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: none;
+  color: #0072ff;
+}
+
+body.dark-theme .exp-pillars-label {
+  color: #94a3b8;
+}
+
+body.dark-theme .exp-pillars-hint {
+  color: #38bdf8;
+}
+
+/* Interactive Responsibility Pillars */
+.exp-pillars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-pillar-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(248, 250, 252, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.exp-pillar-btn:hover {
+  background: rgba(0, 114, 255, 0.045);
+  border-color: rgba(0, 114, 255, 0.24);
+  transform: translateX(3px);
+}
+
+.exp-pillar-btn.is-active {
+  background: linear-gradient(135deg, rgba(0, 114, 255, 0.09) 0%, rgba(56, 189, 248, 0.07) 100%);
+  border-color: rgba(0, 114, 255, 0.36);
+  box-shadow: 0 8px 22px rgba(0, 114, 255, 0.1);
+}
+
+body.dark-theme .exp-pillar-btn {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+body.dark-theme .exp-pillar-btn:hover {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+body.dark-theme .exp-pillar-btn.is-active {
+  background: linear-gradient(135deg, rgba(0, 114, 255, 0.18) 0%, rgba(56, 189, 248, 0.12) 100%);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 10px 26px rgba(0, 114, 255, 0.16);
+}
+
+.exp-pillar-index {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.exp-pillar-btn.is-active .exp-pillar-index {
+  color: #0072ff;
+}
+
+body.dark-theme .exp-pillar-btn.is-active .exp-pillar-index {
+  color: #38bdf8;
+}
+
+.exp-pillar-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(0, 114, 255, 0.09);
+  color: #0072ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.exp-pillar-btn.is-active .exp-pillar-icon {
+  background: #0072ff;
+  color: #ffffff;
+}
+
+body.dark-theme .exp-pillar-icon {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+}
+
+body.dark-theme .exp-pillar-btn.is-active .exp-pillar-icon {
+  background: #38bdf8;
+  color: #030712;
+}
+
+.exp-pillar-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.exp-pillar-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #0072ff;
+}
+
+body.dark-theme .exp-pillar-tag {
+  color: #38bdf8;
+}
+
+.exp-pillar-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #334155;
+  font-weight: 500;
+}
+
+body.dark-theme .exp-pillar-text {
+  color: #e2e8f0;
+}
+
+.exp-pillar-arrow {
+  color: #94a3b8;
+  margin-top: 8px;
+  flex-shrink: 0;
+  opacity: 0.45;
+  transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+}
+
+.exp-pillar-btn.is-active .exp-pillar-arrow {
+  opacity: 1;
+  color: #0072ff;
+  transform: translateX(2px);
+}
+
+body.dark-theme .exp-pillar-btn.is-active .exp-pillar-arrow {
+  color: #38bdf8;
+}
+
+.exp-stack-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+body.dark-theme .exp-stack-footer {
+  border-top-color: rgba(148, 163, 184, 0.12);
+}
+
+.exp-stack-caption {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: #64748b;
+}
+
+body.dark-theme .exp-stack-caption {
+  color: #94a3b8;
+}
+
+.exp-stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.exp-stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  background: rgba(15, 23, 42, 0.045);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+body.dark-theme .exp-stack-chip {
+  color: #e2e8f0;
+  background: rgba(148, 163, 184, 0.08);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+/* ================= RIGHT PANEL: INTERACTIVE WORKBENCH ================= */
+.exp-workbench-panel {
+  background: linear-gradient(155deg, #0b1326 0%, #0f172a 55%, #071022 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+
+body.dark-theme .exp-workbench-panel {
+  background: linear-gradient(155deg, rgba(10, 18, 36, 0.96) 0%, rgba(5, 11, 24, 0.98) 100%);
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), 0 0 26px rgba(0, 114, 255, 0.14);
+}
+
+.exp-workbench-topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.exp-window-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exp-window-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.exp-window-dots span:nth-child(1) {
+  background: #f87171;
+}
+
+.exp-window-dots span:nth-child(2) {
+  background: #fbbf24;
+}
+
+.exp-window-dots span:nth-child(3) {
+  background: #34d399;
+}
+
+.exp-workbench-filename {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #94a3b8;
+  letter-spacing: 0.2px;
+}
+
+.exp-workbench-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+.exp-workbench-body {
+  position: relative;
+  z-index: 1;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.exp-workbench-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.exp-workbench-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: #38bdf8;
+}
+
+.exp-workbench-title {
+  margin: 0;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+
+/* Visual Architecture Pipeline */
+.exp-flow-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-flow-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.exp-flow-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.exp-flow-node {
+  flex: 1;
+  min-width: 0;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 11px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.exp-flow-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.exp-flow-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.exp-flow-meta {
+  font-size: 10px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.exp-flow-connector {
+  position: relative;
+  width: 18px;
+  height: 2px;
+  background: rgba(56, 189, 248, 0.28);
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.exp-flow-pulse {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  animation: expSignalBeam 1.6s linear infinite;
+}
+
+@keyframes expSignalBeam {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Code / Workflow Snippet Block */
+.exp-code-block {
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exp-code-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  white-space: pre;
+}
+
+.exp-code-ln {
+  color: #475569;
+  user-select: none;
+  font-size: 11px;
+  min-width: 14px;
+  text-align: right;
+}
+
+.exp-code-line code {
+  color: #e2e8f0;
+  font-family: inherit;
+}
+
+.exp-focus-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.exp-focus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.exp-workbench-panel .tech-icon-express,
+.exp-workbench-panel .tech-icon-github {
+  color: #f8fafc;
+  fill: #f8fafc;
+}
+
+/* ================= RESPONSIVE BREAKPOINTS ================= */
+@media (max-width: 959.98px) {
+  .exp-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .timeline-rail-track {
+    left: 14px;
+  }
+
+  .timeline-milestone-item {
+    padding-left: 42px;
+  }
+
+  .milestone-node {
+    left: 4px;
+    top: 26px;
+  }
+
+  .exp-dossier-card {
+    padding: 20px;
+  }
+
+  .exp-workbench-body {
+    padding: 18px;
+  }
+
+  .exp-flow-track {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exp-flow-connector {
+    width: 2px;
+    height: 14px;
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-dossier-card,
+  .exp-workbench-panel,
+  .exp-pillar-btn,
+  .milestone-node,
+  .milestone-node-core {
+    transition: none;
+  }
+
+  .exp-live-dot,
+  .exp-flow-pulse {
+    animation: none;
+  }
+}

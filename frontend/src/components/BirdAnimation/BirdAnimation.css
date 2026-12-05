@@ -1,0 +1,79 @@
+/* Bird Animation Overlay Layer */
+.hero-birds-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+  perspective: 800px;
+}
+
+/* Flight Wrapper - Moves horizontally across the sky */
+.bird-flight-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pitch Wrapper - Controls body lift, banking, and pitch angle */
+.bird-pitch-wrapper {
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+/* Wing Flap 3D Container - Performs 3D wing strokes */
+.bird-wing-element {
+  position: relative;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transform-origin: 55% 65%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.bird-single-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
+}
+
+/* Responsive Scaling */
+@media (max-width: 992px) {
+  .bird-flight-wrapper {
+    transform-origin: center center;
+    scale: 0.85;
+  }
+}
+
+@media (max-width: 576px) {
+  .bird-flight-wrapper {
+    scale: 0.7;
+  }
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  .hero-birds-overlay {
+    display: none !important;
+  }
+}

@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ================= Local Fonts ================= */
+@font-face {
+  font-family: 'Karla';
+  src: url('/font/Karla/Karla-VariableFont_wght.ttf') format('truetype-variations'),
+       url('/font/Karla/Karla-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Karla';
+  src: url('/font/Karla/Karla-Italic-VariableFont_wght.ttf') format('truetype-variations'),
+       url('/font/Karla/Karla-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Oswald';
+  src: url('/font/Oswald/Oswald-VariableFont_wght.ttf') format('truetype-variations'),
+       url('/font/Oswald/Oswald-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-karla: 'Karla', sans-serif;
+  --font-oswald: 'Oswald', sans-serif;
+  --font-caveat: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', var(--font-karla), system-ui, sans-serif;
+
+  --color-primary-blue: #0072ff;
+  --color-accent-sky: #00a3ff;
+  --color-dark-navy: #0f172a;
+  --color-text-body: #475569;
+  --color-text-muted: #64748b;
+  --color-bg-light: #f8fafc;
+  --color-bg-dark: #030712;
+
+  /* Consistent surface tokens */
+  --radius-card: 20px;
+  --radius-inner: 14px;
+  --radius-pill: 9999px;
+  --shadow-card-light: 0 10px 30px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover-light: 0 18px 38px rgba(0, 114, 255, 0.12), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-card-dark: 0 14px 36px rgba(0, 0, 0, 0.48), 0 0 22px rgba(0, 114, 255, 0.1);
+  --shadow-card-hover-dark: 0 20px 44px rgba(0, 0, 0, 0.58), 0 0 28px rgba(56, 189, 248, 0.18);
+  --border-card-light: rgba(15, 23, 42, 0.08);
+  --border-card-dark: rgba(148, 163, 184, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-light);
+  color: var(--color-dark-navy);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:hover {
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-oswald);
+  letter-spacing: 0.5px;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+/* ================= Global Section Architecture & Typography ================= */
+.section-container {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: clamp(58px, 6.2vw, 88px) 0;
+  box-sizing: border-box;
+  scroll-margin-top: 80px;
+  overflow: hidden;
+  background-color: var(--color-bg-light);
+  transition: background-color 0.35s ease;
+}
+
+/* Standalone route spacing */
+.main-content > .section-container:first-child {
+  padding-top: 132px;
+  min-height: 85vh;
+}
+
+.section-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+.section-header-center {
+  text-align: center;
+  margin-bottom: clamp(32px, 4.2vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 16px;
+  background: rgba(0, 114, 255, 0.08);
+  color: #0072ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.9px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 114, 255, 0.24);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.section-main-heading {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.15;
+  transition: color 0.3s ease;
+}
+
+/* Reusable masked word-reveal wrappers for GSAP headings */
+.reveal-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.reveal-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.highlight-text {
+  color: #0072ff;
+}
+
+.section-sub-desc {
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  color: #475569;
+  font-weight: 500;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.65;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+/* Utilities */
+.font-karla { font-family: var(--font-karla); }
+.font-oswald { font-family: var(--font-oswald); }
+.font-caveat { font-family: var(--font-caveat); }
+
+/* ================= Dark Mode Theme Modifiers ================= */
+body.dark-theme {
+  background-color: var(--color-bg-dark);
+  color: #f8fafc;
+}
+
+body.dark-theme .section-container {
+  background-color: var(--color-bg-dark);
+}
+
+body.dark-theme .section-badge {
+  background: rgba(10, 24, 48, 0.78);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+body.dark-theme .section-main-heading,
+body.dark-theme .about-title-greeting,
+body.dark-theme .project-title,
+body.dark-theme .timeline-role,
+body.dark-theme .edu-degree,
+body.dark-theme .contact-card-title,
+body.dark-theme .skill-name,
+body.dark-theme .cat-title,
+body.dark-theme .method-val,
+body.dark-theme .status-indicator-inline,
+body.dark-theme .form-group label {
+  color: #f8fafc;
+}
+
+body.dark-theme .highlight-text {
+  color: #38bdf8;
+}
+
+body.dark-theme .section-sub-desc,
+body.dark-theme .cat-desc,
+body.dark-theme .project-description,
+body.dark-theme .timeline-point-item,
+body.dark-theme .edu-institution,
+body.dark-theme .edu-desc,
+body.dark-theme .contact-card-text,
+body.dark-theme .method-label,
+body.dark-theme .status-mini-sub,
+body.dark-theme .social-row-label {
+  color: #94a3b8;
+}
+
+body.dark-theme .project-card,
+body.dark-theme .timeline-card,
+body.dark-theme .education-card,
+body.dark-theme .contact-form-card,
+body.dark-theme .contact-info-card {
+  background: rgba(15, 23, 42, 0.76);
+  border-color: var(--border-card-dark);
+  box-shadow: var(--shadow-card-dark);
+  color: #f8fafc;
+}
+
+body.dark-theme .contact-method-item,
+body.dark-theme .contact-status-box,
+body.dark-theme .social-circle-btn,
+body.dark-theme .icon-link-btn {
+  background: rgba(15, 23, 42, 0.86);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+
+body.dark-theme .edu-pill,
+body.dark-theme .tech-tag {
+  background: rgba(15, 23, 42, 0.9);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.22);
+}
+
+body.dark-theme .form-group input,
+body.dark-theme .form-group textarea {
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+body.dark-theme .form-group input:focus,
+body.dark-theme .form-group textarea:focus {
+  border-color: #38bdf8;
+  background: rgba(15, 23, 42, 0.98);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+body.dark-theme .tech-icon-express,
+body.dark-theme .tech-icon-github {
+  color: #f8fafc;
+  fill: #f8fafc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,120 @@
+/* ================= BOTTOM-UP NATURE-MASKED LOADING INTRO ================= */
+.intro-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  background: #ffffff;
+  will-change: transform;
+}
+
+body.dark-theme .intro-loader-overlay {
+  background: #04070d;
+}
+
+.intro-loader-stage {
+  position: relative;
+  width: 100%;
+  padding: 0 clamp(16px, 3.5vw, 56px) clamp(16px, 3.4vh, 40px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.intro-word-stack {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Percentage counter pinned cleanly above top-left of the wordmark */
+.intro-percent-counter {
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+  margin-bottom: clamp(4px, 0.8vh, 10px);
+  padding-left: clamp(2px, 0.3vw, 5px);
+  line-height: 1;
+  will-change: transform, opacity;
+}
+
+body.dark-theme .intro-percent-counter {
+  color: #f8fafc;
+}
+
+/* Clipping mask flush at the bottom so letters emerge upward cleanly */
+.intro-word-mask {
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 0.08em;
+  padding-bottom: 0.03em;
+}
+
+.intro-word {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 700;
+  line-height: 0.96;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.intro-word-name {
+  font-size: clamp(2.15rem, 12.2vw, 11.4rem);
+  letter-spacing: -0.01em;
+}
+
+.intro-word-portfolio {
+  font-size: clamp(2.45rem, 14vw, 13rem);
+  letter-spacing: -0.01em;
+}
+
+.intro-letter,
+.intro-portfolio-letter {
+  display: inline-block;
+  background-color: #14532d;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  will-change: transform, opacity, background-position;
+  backface-visibility: hidden;
+  padding: 0 0.012em;
+}
+
+@media (max-width: 576px) {
+  .intro-loader-stage {
+    padding: 0 12px 18px;
+  }
+
+  .intro-word-name {
+    font-size: clamp(1.85rem, 11.8vw, 3.8rem);
+  }
+
+  .intro-word-portfolio {
+    font-size: clamp(2.2rem, 13.8vw, 4.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader-overlay {
+    display: none !important;
+  }
+}

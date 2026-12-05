@@ -1,0 +1,506 @@
+.education-section {
+  position: relative;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 55%, #f8fafc 100%);
+}
+
+body.dark-theme .education-section {
+  background: linear-gradient(180deg, #030712 0%, #050b19 55%, #030712 100%);
+}
+
+/* Minimal Geometric Pattern Background */
+.education-geometric-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(0, 114, 255, 0.14) 1.25px, transparent 1.25px),
+    linear-gradient(135deg, rgba(0, 114, 255, 0.03) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(0, 114, 255, 0.03) 25%, transparent 25%);
+  background-size: 40px 40px, 80px 80px, 80px 80px;
+  background-position: 0 0, 0 0, 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 52%, #000 32%, transparent 94%);
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 52%, #000 32%, transparent 94%);
+}
+
+body.dark-theme .education-geometric-bg {
+  opacity: 0.6;
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(56, 189, 248, 0.16) 1.25px, transparent 1.25px),
+    linear-gradient(135deg, rgba(56, 189, 248, 0.04) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(56, 189, 248, 0.04) 25%, transparent 25%);
+}
+
+.education-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 26% 42%, rgba(0, 114, 255, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 74% 68%, rgba(56, 189, 248, 0.06) 0%, transparent 45%);
+}
+
+body.dark-theme .education-ambient-glow {
+  background:
+    radial-gradient(circle at 26% 42%, rgba(0, 114, 255, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 74% 68%, rgba(56, 189, 248, 0.09) 0%, transparent 48%);
+}
+
+.education-section.education-animating .education-card {
+  transition: none !important;
+}
+
+.education-journey-shell {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ================= CURVED SVG SCROLL TIMELINE STAGE ================= */
+.education-curve-stage {
+  --edu-track-color: rgba(0, 114, 255, 0.22);
+  --edu-curve-start: #0072ff;
+  --edu-curve-mid: #06b6d4;
+  position: relative;
+  width: 100%;
+  padding: 40px 0 44px;
+  perspective: 1200px;
+}
+
+body.dark-theme .education-curve-stage {
+  --edu-track-color: rgba(56, 189, 248, 0.24);
+  --edu-curve-start: #0ea5e9;
+  --edu-curve-mid: #38bdf8;
+}
+
+.education-curve-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.education-curve-track {
+  fill: none;
+}
+
+.education-curve-progress {
+  fill: none;
+  filter: drop-shadow(0 0 4px rgba(0, 114, 255, 0.18));
+}
+
+body.dark-theme .education-curve-progress {
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55)) drop-shadow(0 0 14px rgba(14, 165, 233, 0.35));
+}
+
+.education-curve-spark {
+  transition: opacity 0.25s ease;
+}
+
+.edu-spark-halo {
+  fill: rgba(0, 114, 255, 0.22);
+}
+
+.edu-spark-core {
+  fill: #0072ff;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+}
+
+body.dark-theme .edu-spark-halo {
+  fill: rgba(56, 189, 248, 0.26);
+}
+
+body.dark-theme .edu-spark-core {
+  fill: #38bdf8;
+  stroke: #030712;
+}
+
+/* Curve Junction Nodes */
+.edu-curve-node {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(0, 114, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.dark-theme .edu-curve-node {
+  background: #0b1326;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.edu-curve-node-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 114, 255, 0.42);
+  transition: background-color 0.35s ease, transform 0.35s ease;
+}
+
+.edu-curve-node-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 114, 255, 0.35);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.edu-curve-node.is-illuminated {
+  border-color: #0072ff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 5px rgba(0, 114, 255, 0.14), 0 0 16px rgba(0, 114, 255, 0.35);
+}
+
+.edu-curve-node.is-illuminated .edu-curve-node-core {
+  background: #0072ff;
+  transform: scale(1.15);
+}
+
+.edu-curve-node.is-illuminated .edu-curve-node-ring {
+  opacity: 0.7;
+  transform: scale(1.05);
+}
+
+body.dark-theme .edu-curve-node.is-illuminated {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.16), 0 0 20px rgba(56, 189, 248, 0.48);
+}
+
+body.dark-theme .edu-curve-node.is-illuminated .edu-curve-node-core {
+  background: #38bdf8;
+}
+
+body.dark-theme .edu-curve-node.is-illuminated .edu-curve-node-ring {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+/* ================= ALTERNATING CURVE GRID & CARDS ================= */
+.education-curve-grid {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  width: 100%;
+}
+
+.edu-milestone-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.edu-side-left {
+  justify-content: flex-start;
+}
+
+.edu-side-right {
+  justify-content: flex-end;
+}
+
+.education-card {
+  --edu-mx: 50%;
+  --edu-my: 50%;
+  width: calc(50% - 76px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-card, 20px);
+  padding: 26px 28px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-card-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+.education-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(260px circle at var(--edu-mx) var(--edu-my),
+      rgba(0, 114, 255, 0.09),
+      transparent 70%);
+  z-index: 0;
+}
+
+.education-card:hover::before {
+  opacity: 1;
+}
+
+.edu-milestone-item.is-illuminated .education-card {
+  border-color: rgba(0, 114, 255, 0.24);
+}
+
+.education-card:hover {
+  border-color: rgba(0, 114, 255, 0.34);
+  box-shadow: var(--shadow-card-hover-light);
+}
+
+body.dark-theme .education-card {
+  background: rgba(11, 19, 36, 0.86);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: var(--shadow-card-dark);
+}
+
+body.dark-theme .education-card::before {
+  background: radial-gradient(260px circle at var(--edu-mx) var(--edu-my),
+      rgba(56, 189, 248, 0.12),
+      transparent 70%);
+}
+
+body.dark-theme .edu-milestone-item.is-illuminated .education-card {
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+body.dark-theme .education-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: var(--shadow-card-hover-dark);
+}
+
+.edu-card-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0072ff 0%, #38bdf8 55%, transparent 100%);
+  opacity: 0.72;
+}
+
+body.dark-theme .edu-card-accent-bar {
+  background: linear-gradient(90deg, #38bdf8 0%, #0072ff 55%, transparent 100%);
+}
+
+.edu-card-top,
+.edu-desc,
+.edu-highlights-row {
+  position: relative;
+  z-index: 1;
+}
+
+.edu-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.edu-icon-banner {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(0, 114, 255, 0.12) 0%, rgba(56, 189, 248, 0.08) 100%);
+  border: 1px solid rgba(0, 114, 255, 0.2);
+  color: #0072ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.dark-theme .edu-icon-banner {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(0, 114, 255, 0.12) 100%);
+  border-color: rgba(56, 189, 248, 0.26);
+  color: #38bdf8;
+}
+
+.edu-top-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.edu-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.edu-type-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0072ff;
+  letter-spacing: 1.15px;
+  text-transform: uppercase;
+}
+
+body.dark-theme .edu-type-tag {
+  color: #38bdf8;
+}
+
+.edu-step-badge {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  color: #475569;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+body.dark-theme .edu-step-badge {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.1);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.edu-degree {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+  font-family: var(--font-oswald), sans-serif;
+  letter-spacing: 0.3px;
+  line-height: 1.25;
+}
+
+.edu-institution {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #475569;
+  margin: 0;
+}
+
+.edu-inst-icon {
+  color: #0072ff;
+  flex-shrink: 0;
+}
+
+body.dark-theme .edu-inst-icon {
+  color: #38bdf8;
+}
+
+.edu-desc {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.62;
+  margin: 0;
+}
+
+.edu-highlights-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.edu-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.edu-pill:hover {
+  border-color: rgba(0, 114, 255, 0.25);
+  background: rgba(0, 114, 255, 0.06);
+  color: #0072ff;
+}
+
+.edu-pill-icon {
+  color: #0072ff;
+  flex-shrink: 0;
+}
+
+body.dark-theme .edu-pill-icon {
+  color: #38bdf8;
+}
+
+body.dark-theme .edu-pill:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+}
+
+/* ================= RESPONSIVE BREAKPOINTS ================= */
+@media (max-width: 899.98px) {
+  .education-curve-stage {
+    padding: 18px 0 24px;
+  }
+
+  .education-curve-grid {
+    gap: 24px;
+  }
+
+  .edu-milestone-item {
+    padding-left: 52px;
+    justify-content: flex-start;
+  }
+
+  .education-card {
+    width: 100%;
+    padding: 22px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .edu-milestone-item {
+    padding-left: 44px;
+  }
+
+  .edu-card-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .education-card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .education-card,
+  .edu-curve-node,
+  .edu-curve-node-core,
+  .edu-curve-node-ring,
+  .education-curve-spark {
+    transition: none;
+  }
+}
