@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { FaSun, FaMoon, FaArrowRight, FaBars, FaTimes } from 'react-icons/fa';
 import { useTheme } from '../../context/ThemeContext';
 import { useEntrance } from '../../context/EntranceContext';
-import Logo from './Logo';
+import { devspaceLogo } from '../../assets';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -352,6 +352,22 @@ export const Navbar = () => {
     });
   }, [applyWavePath]);
 
+  const handleBrandClick = (e) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    if (isHomeRoute) {
+      setActiveHash('#home');
+      const homeEl = document.querySelector('#home');
+      if (homeEl) {
+        homeEl.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('/');
+    }
+  };
+
   const handleNavClick = (link) => {
     setMobileMenuOpen(false);
     if (isHomeRoute) {
@@ -380,9 +396,21 @@ export const Navbar = () => {
   return (
     <header className="header-nav-wrapper" ref={headerRef}>
       <div className="header-nav-container">
-        {/* Left: Brand Logo & Title */}
-        <div className="nav-brand-section" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-          <Logo />
+        {/* Left: Brand Logo */}
+        <div className="nav-brand-section">
+          <a
+            href="#home"
+            className="nav-brand-link"
+            onClick={handleBrandClick}
+            aria-label="DevSpace - Navigate to Home"
+          >
+            <img
+              src={devspaceLogo}
+              alt="DevSpace Logo"
+              className="nav-brand-logo"
+              decoding="async"
+            />
+          </a>
         </div>
 
         {/* Center: Floating Capsule Navigation Pill */}

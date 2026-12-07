@@ -7,9 +7,14 @@ import {
   FaCss3Alt, 
   FaGitAlt, 
   FaGithub, 
-  FaDatabase, 
+  FaDatabase,
   FaServer,
-  FaCode
+  FaCode,
+  FaColumns,
+  FaChartPie,
+  FaMobileAlt,
+  FaPalette,
+  FaCheckCircle
 } from 'react-icons/fa';
 import { 
   SiMongodb, 
@@ -53,6 +58,16 @@ export const TechIcon = ({ name, size = 28, color }) => {
       return <FaServer size={size} color={color || '#0072FF'} />;
     case 'database':
       return <FaDatabase size={size} color={color || '#0072FF'} />;
+    case 'dashboardui':
+      return <FaColumns size={size} color={color || '#0072FF'} />;
+    case 'datavisualization':
+      return <FaChartPie size={size} color={color || '#0EA5E9'} />;
+    case 'responsivedesign':
+      return <FaMobileAlt size={size} color={color || '#0072FF'} />;
+    case 'uiux':
+      return <FaPalette size={size} color={color || '#8B5CF6'} />;
+    case 'formvalidation':
+      return <FaCheckCircle size={size} color={color || '#10B981'} />;
     default:
       return <FaCode size={size} color={color || '#0072FF'} />;
   }

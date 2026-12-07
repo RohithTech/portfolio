@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState, useEffect } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { experienceData } from '../../data/portfolioData';
 import {
   FaBriefcase,
@@ -16,7 +16,6 @@ import {
   GSAP_EASE,
   animateSectionHeader,
   createScrollLineDraw,
-  createViewportLoopTrigger,
   prefersReducedMotion,
 } from '../../utils/gsapAnimations';
 import './Experience.css';
@@ -98,24 +97,9 @@ export const Experience = () => {
   const workbenchBodyRef = useRef(null);
 
   const [activePillarIdx, setActivePillarIdx] = useState(0);
-  const [isAutoPaused, setIsAutoPaused] = useState(false);
-  const isInViewRef = useRef(false);
 
   const primaryExp = experienceData[0];
   const activePillar = PILLAR_DETAILS[activePillarIdx] || PILLAR_DETAILS[0];
-
-  // Auto-cycle active engineering pillar gently while visible and not hovered/selected manually
-  useEffect(() => {
-    if (isAutoPaused || prefersReducedMotion()) return;
-
-    const intervalId = window.setInterval(() => {
-      if (isInViewRef.current) {
-        setActivePillarIdx((prev) => (prev + 1) % PILLAR_DETAILS.length);
-      }
-    }, 4400);
-
-    return () => window.clearInterval(intervalId);
-  }, [isAutoPaused]);
 
   // Smooth GSAP micro-transition whenever the active pillar changes in the Workbench panel
   useLayoutEffect(() => {
@@ -377,15 +361,6 @@ export const Experience = () => {
           });
         }
 
-        createViewportLoopTrigger(section, {
-          onPlay: () => {
-            isInViewRef.current = true;
-          },
-          onPause: () => {
-            isInViewRef.current = false;
-          },
-        });
-
         return () => {
           tiltCleanups.forEach((fn) => fn());
           section.classList.remove('experience-animating');
@@ -401,7 +376,6 @@ export const Experience = () => {
 
   const handleSelectPillar = (idx) => {
     setActivePillarIdx(idx);
-    setIsAutoPaused(true);
   };
 
   return (
@@ -443,11 +417,7 @@ export const Experience = () => {
             </div>
 
             {primaryExp && (
-              <div
-                className="exp-showcase-grid"
-                onMouseEnter={() => setIsAutoPaused(true)}
-                onMouseLeave={() => setIsAutoPaused(false)}
-              >
+              <div className="exp-showcase-grid">
                 {/* Left Column: Role Dossier & Interactive Responsibility Pillars */}
                 <article className="exp-dossier-card" ref={dossierRef}>
                   <div className="exp-dossier-header">

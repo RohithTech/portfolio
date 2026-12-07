@@ -54,10 +54,10 @@ export const Projects = () => {
         const sheenTl =
           sheenBeams.length > 0
             ? gsap.timeline({
-                repeat: -1,
-                repeatDelay: 3.4,
-                paused: true,
-              })
+              repeat: -1,
+              repeatDelay: 3.4,
+              paused: true,
+            })
             : null;
 
         if (sheenTl && sheenBeams.length > 0) {
@@ -109,6 +109,17 @@ export const Projects = () => {
             opacity: 0,
             transformOrigin: 'center center',
           },
+          // Card 04: Glides smoothly from right in scrollable track
+          {
+            x: 170,
+            y: 90,
+            rotationX: 8,
+            rotationY: -18,
+            rotationZ: 8,
+            scale: 0.78,
+            opacity: 0,
+            transformOrigin: 'center center',
+          },
         ];
 
         // Pre-hide cards & internal layers cleanly before ScrollTrigger fires
@@ -116,7 +127,12 @@ export const Projects = () => {
           cards.forEach((card, idx) => {
             gsap.set(
               card,
-              fromConfigs[idx] || { y: 40, scale: 0.9, opacity: 0, transformOrigin: 'center center' }
+              fromConfigs[idx % fromConfigs.length] || {
+                y: 40,
+                scale: 0.9,
+                opacity: 0,
+                transformOrigin: 'center center',
+              }
             );
           });
         } else {
@@ -184,11 +200,12 @@ export const Projects = () => {
           description: desc,
         });
 
-        // 1. Tri-Directional Spatial Fly-In (Left-Bottom, Deep Center, Upper-Right)
+        // 1. Tri-Directional Spatial Fly-In (Left-Bottom, Deep Center, Upper-Right + Scrollable Track)
         if (isDesktop && cards.length >= 3) {
-          const arrivalOffsets = [0.22, 0.34, 0.46];
+          const arrivalOffsets = [0.22, 0.34, 0.46, 0.56];
           cards.forEach((card, idx) => {
-            const fromVars = fromConfigs[idx] || { y: 40, scale: 0.9, opacity: 0 };
+            const fromVars =
+              fromConfigs[idx % fromConfigs.length] || { y: 40, scale: 0.9, opacity: 0 };
             tl.fromTo(
               card,
               fromVars,
@@ -327,14 +344,14 @@ export const Projects = () => {
           );
         }
 
-        // 4. Scroll-driven inner screenshot depth parallax on desktop
+        // 4. Subtle scroll-driven inner screenshot depth parallax on desktop
         if (isDesktop && previewImgs.length > 0) {
           gsap.fromTo(
             previewImgs,
-            { scale: 1.07, yPercent: -3.5 },
+            { scale: 1.03, yPercent: -1.5 },
             {
-              scale: 1.07,
-              yPercent: 3.5,
+              scale: 1.03,
+              yPercent: 1.5,
               ease: GSAP_EASE.linear,
               scrollTrigger: {
                 trigger: section,
@@ -497,10 +514,23 @@ export const Projects = () => {
     if (!cards.length) return;
     const clamped = Math.max(0, Math.min(index, cards.length - 1));
     const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
-    const targetLeft =
+    const firstCard = cards[0];
+    const secondCard = cards[1];
+    const cardStep = secondCard
+      ? secondCard.offsetLeft - firstCard.offsetLeft
+      : firstCard.offsetWidth + 28;
+
+    let targetLeft =
       clamped === cards.length - 1
         ? maxScroll
-        : Math.min(Math.max(0, cards[clamped].offsetLeft - 4), maxScroll);
+        : Math.min(Math.max(0, cards[clamped].offsetLeft - 6), maxScroll);
+
+    // Ensure Previous/Next steps always advance visibly even when multiple cards fit on screen
+    if (clamped < activeIndex && targetLeft >= grid.scrollLeft - 4) {
+      targetLeft = Math.max(0, grid.scrollLeft - cardStep);
+    } else if (clamped > activeIndex && targetLeft <= grid.scrollLeft + 4) {
+      targetLeft = Math.min(maxScroll, grid.scrollLeft + cardStep);
+    }
 
     grid.scrollTo({
       left: targetLeft,
@@ -534,6 +564,8 @@ export const Projects = () => {
           {projectsData.map((project, idx) => {
             const previewSrc = project.image || project.screenshot || project.preview;
             const indexLabel = String(idx + 1).padStart(2, '0');
+            const hasGithub = Boolean(project.github && project.github !== '#');
+            const hasLiveDemo = Boolean(project.liveDemo && project.liveDemo !== '#');
 
             return (
               <article key={project.id} className="project-card">
@@ -594,26 +626,40 @@ export const Projects = () => {
                   </div>
 
                   <div className="project-card-footer">
-                    <a
-                      href={project.github}
-                      className="project-footer-link"
-                      aria-label={`View ${project.title} Source Code`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <FaGithub size={15} />
-                      <span>Source Code</span>
-                    </a>
-                    <a
-                      href={project.liveDemo}
-                      className="project-footer-cta"
-                      aria-label={`View ${project.title} Live Demo`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>Live Demo</span>
-                      <FaExternalLinkAlt size={12} />
-                    </a>
+                    {hasGithub ? (
+                      <a
+                        href={project.github}
+                        className="project-footer-link"
+                        aria-label={`View ${project.title} Source Code`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <FaGithub size={15} />
+                        <span>Source Code</span>
+                      </a>
+                    ) : (
+                      <span className="project-footer-muted" aria-label="Source code private">
+                        <FaGithub size={15} />
+                        <span>Private Repo</span>
+                      </span>
+                    )}
+
+                    {hasLiveDemo ? (
+                      <a
+                        href={project.liveDemo}
+                        className="project-footer-cta"
+                        aria-label={`View ${project.title} Live Demo`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>Live Demo</span>
+                        <FaExternalLinkAlt size={12} />
+                      </a>
+                    ) : (
+                      <span className="project-footer-cta-muted" aria-label="Showcase preview">
+                        <span>Portfolio Build</span>
+                      </span>
+                    )}
                   </div>
                 </div>
               </article>

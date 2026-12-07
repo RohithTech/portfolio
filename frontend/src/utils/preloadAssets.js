@@ -1,4 +1,4 @@
-import { airplaneImg, birdImg, heroBg, heroBgDark, natureIntroBg, portraitImg } from '../assets';
+import { airplaneImg, birdImg, devspaceLogo, heroBg, heroBgDark, natureIntroBg, portraitImg } from '../assets';
 
 const REQUIRED_FONT_SPECS = [
   '700 48px "Oswald"',
@@ -76,6 +76,7 @@ export const preloadHomeAssets = ({ isDark = false, timeoutMs = 2400 } = {}) => 
 
   const assetPromises = [
     preloadImage(natureIntroBg),
+    preloadImage(devspaceLogo),
     preloadImage(primaryBg),
     preloadImage(portraitImg),
     preloadImage(airplaneImg),

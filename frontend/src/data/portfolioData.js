@@ -1,8 +1,4 @@
-import {
-  projectMernPlaceholder,
-  projectPortalPlaceholder,
-  projectApiPlaceholder,
-} from "../assets";
+import {projectCommunityAdmin, projectFacultyForm,projectS2BTech,projectEcommerce} from "../assets";
 
 export const personalInfo = {
   name: "ROHITHKUMAR",
@@ -75,31 +71,69 @@ export const highlights = [
 export const projectsData = [
   {
     id: 1,
-    category: "Full Stack Platform",
-    title: "Full Stack MERN Application",
-    description: "A comprehensive full-stack web platform built with MongoDB, Express, React, and Node.js featuring authentication, real-time updates, and responsive UI.",
-    image: projectMernPlaceholder,
-    tags: ["React", "Node.js", "Express", "MongoDB", "REST API"],
+    category: "Frontend Development",
+    title: "S2B Technologies – Corporate Website",
+    description:
+      "A modern corporate website designed for a digital technology and marketing company, featuring premium visual design, interactive animations, service showcases, responsive layouts, and customer engagement interfaces.",
+    image: projectS2BTech,
+    tags: [
+      "React.js",
+      "JavaScript",
+      "CSS3",
+      "Responsive Design",
+      "UI/UX"
+    ],
     liveDemo: "#",
     github: "#"
   },
   {
     id: 2,
-    category: "Frontend Experience",
-    title: "Interactive Web Portal",
-    description: "Modern, dynamic client-side application emphasizing fluid user interactions, component-driven design, and state management.",
-    image: projectPortalPlaceholder,
-    tags: ["React.js", "JavaScript", "CSS3", "Vite"],
+    category: "Admin Dashboard",
+    title: "Community Management Platform",
+    description:
+      "A centralized community administration dashboard designed to manage matrimony profiles, user accounts, membership plans, approval workflows, payment reports, and community welfare services through an intuitive interface.",
+    image: projectCommunityAdmin,
+    tags: [
+      "React.js",
+      "JavaScript",
+      "Dashboard UI",
+      "Data Visualization",
+      "REST API"
+    ],
     liveDemo: "#",
     github: "#"
   },
   {
     id: 3,
-    category: "Backend Architecture",
-    title: "RESTful API Backend Service",
-    description: "Robust backend microservice architecture featuring JWT authentication, database indexing, and CRUD operation endpoints.",
-    image: projectApiPlaceholder,
-    tags: ["Node.js", "Express.js", "MongoDB", "Git"],
+    category: "Full Stack Development",
+    title: "E-Commerce Shopping Platform",
+    description:
+      "A full-stack e-commerce platform built with the MERN stack, featuring product browsing, category-based filtering, user authentication, shopping cart functionality, and a responsive shopping experience.",
+    image: projectEcommerce,
+    tags: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "REST API"
+    ],
+    liveDemo: "https://ecommerce-aanb.onrender.com/",
+    github: "#"
+  },
+  {
+    id: 4,
+    category: "Educational Web Application",
+    title: "Faculty Profile Management System",
+    description:
+      "An educational web application designed to simplify faculty information collection and profile generation, featuring structured data entry, faculty photo uploads, department selection, and professional profile creation.",
+    image: projectFacultyForm,
+    tags: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Form Validation",
+      "Responsive Design"
+    ],
     liveDemo: "#",
     github: "#"
   }

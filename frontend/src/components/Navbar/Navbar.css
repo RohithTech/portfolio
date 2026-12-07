@@ -19,42 +19,39 @@
 .nav-brand-section {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   user-select: none;
 }
 
-.rk-brand-container {
-  display: flex;
+.nav-brand-link {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 0;
+  flex-shrink: 0;
 }
 
-.rk-logo-r-fill {
-  fill: #0F172A;
-  transition: fill 0.25s ease;
+.nav-brand-logo {
+  display: block;
+  width: clamp(180px, 13.5vw, 210px);
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 2px 6px rgba(2, 6, 23, 0.36))
+    drop-shadow(0 1px 2px rgba(2, 6, 23, 0.25));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
 }
 
-.rk-brand-text {
-  display: flex;
-  flex-direction: column;
+.nav-brand-link:hover .nav-brand-logo {
+  transform: scale(1.02);
 }
 
-.rk-brand-name {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  color: #0F172A;
-  line-height: 1.2;
-  font-family: var(--font-oswald), sans-serif;
-  transition: color 0.25s ease;
-}
-
-.rk-brand-sub {
-  font-size: 11px;
-  font-weight: 500;
-  color: #64748B;
-  letter-spacing: 0.3px;
-  line-height: 1.1;
-  transition: color 0.25s ease;
+.nav-brand-link:focus-visible {
+  outline: 2px solid #0072ff;
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 /* Floating Center Capsule */
@@ -233,6 +230,10 @@
     padding: 0 20px;
   }
 
+  .nav-brand-logo {
+    width: clamp(150px, 20vw, 178px);
+  }
+
   .nav-capsule {
     position: fixed;
     top: 75px;
@@ -288,6 +289,10 @@
     padding: 0 14px;
   }
 
+  .nav-brand-logo {
+    width: clamp(124px, 34vw, 148px);
+  }
+
   .lets-connect-btn {
     display: none; /* Prevents overflow; hamburger menu provides full navigation */
   }
@@ -301,23 +306,19 @@
     width: 36px;
     height: 36px;
   }
-
-  .rk-brand-name {
-    font-size: 13.5px;
-  }
-
-  .rk-brand-sub {
-    font-size: 9.5px;
-  }
-}
-
-@media (max-width: 360px) {
-  .rk-brand-sub {
-    display: none;
-  }
 }
 
 /* Dark theme overrides */
+body.dark-theme .nav-brand-logo {
+  filter:
+    drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 10px rgba(34, 211, 238, 0.16));
+}
+
+body.dark-theme .nav-brand-link:focus-visible {
+  outline-color: #38bdf8;
+}
+
 body.dark-theme .nav-wave-fill {
   fill: rgba(10, 20, 38, 0.86);
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.48));
@@ -376,16 +377,4 @@ body.dark-theme .mobile-menu-toggle {
   background: rgba(15, 23, 42, 0.9);
   border-color: rgba(255, 255, 255, 0.15);
   color: #f8fafc;
-}
-
-body.dark-theme .rk-logo-r-fill {
-  fill: #F8FAFC;
-}
-
-body.dark-theme .rk-brand-name {
-  color: #F8FAFC;
-}
-
-body.dark-theme .rk-brand-sub {
-  color: #94A3B8;
 }
