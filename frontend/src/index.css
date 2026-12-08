@@ -68,6 +68,7 @@ body {
   background-color: var(--color-bg-light);
   color: var(--color-dark-navy);
   min-height: 100vh;
+  min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -90,6 +91,7 @@ h1, h2, h3, h4, h5, h6 {
 
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -118,6 +120,7 @@ h1, h2, h3, h4, h5, h6 {
 .main-content > .section-container:first-child {
   padding-top: 132px;
   min-height: 85vh;
+  min-height: 85dvh;
 }
 
 .section-inner {
@@ -208,6 +211,27 @@ h1, h2, h3, h4, h5, h6 {
 body.dark-theme {
   background-color: var(--color-bg-dark);
   color: #f8fafc;
+}
+
+/* Preserve theme background and seamless backdrops in document fullscreen mode */
+html:fullscreen,
+html:-webkit-full-screen {
+  background-color: var(--color-bg-light);
+}
+
+html:has(body.dark-theme):fullscreen,
+html:has(body.dark-theme):-webkit-full-screen {
+  background-color: var(--color-bg-dark);
+}
+
+html:fullscreen::backdrop,
+html:-webkit-full-screen::backdrop {
+  background-color: var(--color-bg-light);
+}
+
+html:has(body.dark-theme):fullscreen::backdrop,
+html:has(body.dark-theme):-webkit-full-screen::backdrop {
+  background-color: var(--color-bg-dark);
 }
 
 body.dark-theme .section-container {

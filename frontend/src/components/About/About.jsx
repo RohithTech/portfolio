@@ -162,7 +162,9 @@ export const About = () => {
   const toggleFullscreen = () => {
     const container = videoCardRef.current;
     if (!container) return;
-    if (!document.fullscreenElement) {
+    const fsElement =
+      document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsElement !== container) {
       if (container.requestFullscreen) {
         container.requestFullscreen().catch(() => {});
       } else if (container.webkitRequestFullscreen) {
@@ -172,6 +174,8 @@ export const About = () => {
     } else {
       if (document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
       }
       setIsFullscreen(false);
     }
@@ -180,7 +184,11 @@ export const About = () => {
   // Fullscreen change listener
   useEffect(() => {
     const handleFsChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
+      const fsElement =
+        document.fullscreenElement || document.webkitFullscreenElement;
+      setIsFullscreen(
+        Boolean(videoCardRef.current && fsElement === videoCardRef.current)
+      );
     };
     document.addEventListener("fullscreenchange", handleFsChange);
     document.addEventListener("webkitfullscreenchange", handleFsChange);

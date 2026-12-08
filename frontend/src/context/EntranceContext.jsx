@@ -6,10 +6,18 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../utils/gsapAnimations';
 import { preloadHomeAssets } from '../utils/preloadAssets';
+import {
+  getFullscreenElement,
+  isFullscreenSupported,
+  isStandaloneDisplayMode,
+  requestImmersiveFullscreen,
+} from '../utils/fullscreen';
 
 const ENTRANCE_SESSION_KEY = 'portfolio_home_entrance_played';
+const FULLSCREEN_EXITED_KEY = 'portfolio_fullscreen_exited';
 
 const EntranceContext = createContext(null);
 
@@ -30,6 +38,33 @@ const setSessionFlag = () => {
     // Ignore storage errors in restricted browsing contexts
   }
 };
+
+const getSessionBool = (key) => {
+  try {
+    return window.sessionStorage.getItem(key) === 'true';
+  } catch {
+    return false;
+  }
+};
+
+const setSessionBool = (key) => {
+  try {
+    window.sessionStorage.setItem(key, 'true');
+  } catch {
+    // Ignore storage errors in restricted browsing contexts
+  }
+};
+
+const IGNORED_FULLSCREEN_KEYS = new Set([
+  'Escape',
+  'Tab',
+  'Shift',
+  'Control',
+  'Alt',
+  'Meta',
+  'CapsLock',
+  'ContextMenu',
+]);
 
 export const EntranceProvider = ({ children }) => {
   const initialPathname =
@@ -65,6 +100,129 @@ export const EntranceProvider = ({ children }) => {
       waitForHomeAssets();
     }
   }, [isIntroActive, waitForHomeAssets]);
+
+  // Integrate immersive fullscreen seamlessly with IntroLoader and first interaction
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+      return undefined;
+    }
+
+    let isDisposed = false;
+    let hasAttemptedFullscreen = false;
+    let wasRootFullscreen =
+      getFullscreenElement() === document.documentElement;
+    let userExitedFullscreen = getSessionBool(FULLSCREEN_EXITED_KEY);
+    let refreshRafId = null;
+
+    const cleanupInteractionListeners = () => {
+      document.removeEventListener('click', handleFirstInteraction, true);
+      document.removeEventListener('keydown', handleFirstKeydown, true);
+    };
+
+    const handleFullscreenChange = () => {
+      if (isDisposed) return;
+
+      const currentFsEl = getFullscreenElement();
+      const isRootFs = currentFsEl === document.documentElement;
+
+      if (wasRootFullscreen && !currentFsEl) {
+        userExitedFullscreen = true;
+        setSessionBool(FULLSCREEN_EXITED_KEY);
+        cleanupInteractionListeners();
+      }
+
+      wasRootFullscreen = isRootFs;
+
+      if (refreshRafId !== null) {
+        window.cancelAnimationFrame(refreshRafId);
+      }
+      refreshRafId = window.requestAnimationFrame(() => {
+        refreshRafId = null;
+        try {
+          ScrollTrigger.refresh();
+        } catch {
+          // Ignore refresh errors during unmount
+        }
+      });
+    };
+
+    const triggerOnce = () => {
+      if (
+        isDisposed ||
+        hasAttemptedFullscreen ||
+        userExitedFullscreen ||
+        !isFullscreenSupported() ||
+        isStandaloneDisplayMode() ||
+        getFullscreenElement()
+      ) {
+        cleanupInteractionListeners();
+        return;
+      }
+
+      hasAttemptedFullscreen = true;
+      cleanupInteractionListeners();
+      requestImmersiveFullscreen().then((entered) => {
+        if (!isDisposed && entered) {
+          wasRootFullscreen =
+            getFullscreenElement() === document.documentElement;
+        }
+      });
+    };
+
+    function handleFirstInteraction(event) {
+      if (
+        event.target instanceof Element &&
+        (event.target.closest('.fullscreen-btn') ||
+          event.target.closest('a[target="_blank"]'))
+      ) {
+        return;
+      }
+      triggerOnce();
+    }
+
+    function handleFirstKeydown(event) {
+      if (event.isComposing || IGNORED_FULLSCREEN_KEYS.has(event.key)) {
+        return;
+      }
+      triggerOnce();
+    }
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+
+    if (
+      !userExitedFullscreen &&
+      isFullscreenSupported() &&
+      !isStandaloneDisplayMode() &&
+      !getFullscreenElement()
+    ) {
+      if (window.navigator?.userActivation?.isActive) {
+        triggerOnce();
+      } else {
+        document.addEventListener('click', handleFirstInteraction, {
+          capture: true,
+          passive: true,
+        });
+        document.addEventListener('keydown', handleFirstKeydown, {
+          capture: true,
+          passive: true,
+        });
+      }
+    }
+
+    return () => {
+      isDisposed = true;
+      cleanupInteractionListeners();
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener(
+        'webkitfullscreenchange',
+        handleFullscreenChange
+      );
+      if (refreshRafId !== null) {
+        window.cancelAnimationFrame(refreshRafId);
+      }
+    };
+  }, []);
 
   const notifyHomeReveal = useCallback(() => {
     if (hasSignaledRevealRef.current) return;

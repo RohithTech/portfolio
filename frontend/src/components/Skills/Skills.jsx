@@ -33,9 +33,9 @@ import {
 import { VscVscode } from 'react-icons/vsc';
 import { TbSql } from 'react-icons/tb';
 import { useTheme } from '../../context/ThemeContext';
-import skillsDarkBg from '../../assets/images/skills-dark-bg.png';
-import skillsLightBg from '../../assets/images/skills-light-bg.png';
-import waveBg from '../../assets/images/wave-bg.png';
+import skillsDarkBg from '../../assets/images/skills-dark-bg.webp';
+import skillsLightBg from '../../assets/images/skills-light-bg.webp';
+import waveBg from '../../assets/images/wave-bg.webp';
 import {
   gsap,
   GSAP_EASE,

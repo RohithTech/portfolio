@@ -77,8 +77,8 @@ body.dark-theme .home-hero-container::after {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: 80px;
-  padding-bottom: 12px;
+  padding-top: calc(80px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
   overflow: hidden;
   background: transparent;
@@ -574,8 +574,8 @@ body.dark-theme .hero-viewport::before {
   }
 
   .hero-viewport {
-    padding-top: 80px;
-    padding-bottom: 14px;
+    padding-top: calc(80px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     min-height: 100vh;
     min-height: 100dvh;
     height: 100vh;
@@ -818,8 +818,8 @@ body.dark-theme .hero-viewport::before {
   }
 
   .hero-viewport {
-    padding-top: 68px;
-    padding-bottom: 10px;
+    padding-top: calc(68px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     min-height: 100vh;
     min-height: 100dvh;
     height: 100vh;
